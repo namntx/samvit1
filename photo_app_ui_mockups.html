@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo App - UI/UX Mockups & Design System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Display', sans-serif;
+            background: #f5f5f7;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin: 60px 0 30px;
+            color: #1d1d1f;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 30px 0 20px;
+            color: #1d1d1f;
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Design System */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .color-card {
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            min-height: 120px;
+        }
+
+        .color-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .color-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .typography-sample {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+        }
+
+        /* Mobile Frames */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            background: #000;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .time {
+            font-weight: 600;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Camera Screen */
+        .camera-screen {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            height: 100%;
+        }
+
+        .camera-viewfinder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 140px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .camera-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 140px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        .filter-carousel {
+            height: 80px;
+            display: flex;
+            gap: 12px;
+            padding: 10px 20px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .filter-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-item {
+            min-width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: #333;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-item.active {
+            border-color: #fff;
+            transform: scale(1.1);
+        }
+
+        .filter-item span {
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .capture-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid rgba(255,255,255,0.3);
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .capture-button:active {
+            transform: scale(0.95);
+        }
+
+        .camera-actions {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .action-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Feed Screen */
+        .feed-screen {
+            background: #fff;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .feed-header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .feed-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .feed-content {
+            height: calc(100% - 140px);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .photo-card {
+            background: #fff;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .photo-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .photo-info {
+            flex: 1;
+        }
+
+        .photo-info .name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .photo-info .time {
+            font-size: 12px;
+            color: #8e8e93;
+        }
+
+        .photo-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .photo-actions {
+            display: flex;
+            gap: 20px;
+            padding: 12px 16px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #1d1d1f;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: #fff;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #8e8e93;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #007aff;
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        /* Profile Screen */
+        .profile-screen {
+            background: #fff;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .profile-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 12px;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-username {
+            font-size: 14px;
+            color: #8e8e93;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8e8e93;
+        }
+
+        .profile-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            padding: 2px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        /* Components Grid */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .component-demo {
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 16px;
+        }
+
+        .component-demo h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: #007aff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0051d5;
+        }
+
+        .btn-secondary {
+            background: #e5e5e5;
+            color: #1d1d1f;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #007aff;
+            color: #007aff;
+        }
+
+        /* Input Fields */
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #007aff;
+        }
+
+        /* Modals */
+        .modal-demo {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 300px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .modal-demo h4 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .modal-demo p {
+            color: #8e8e93;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .phone-frame {
+                width: 100%;
+                max-width: 375px;
+            }
+
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Interactive Toggle */
+        .screen-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .screen-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #e5e5e5;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .screen-btn.active {
+            background: #007aff;
+            color: #fff;
+        }
+
+        .screen-container {
+            display: none;
+        }
+
+        .screen-container.active {
+            display: block;
+        }
+
+        /* Widget Design */
+        .widget-demo {
+            width: 170px;
+            height: 170px;
+            background: #fff;
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin: 20px auto;
+        }
+
+        .widget-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            margin-bottom: 8px;
+        }
+
+        .widget-text {
+            font-size: 11px;
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        /* Filter Preview Grid */
+        .filter-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .filter-preview {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-preview-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .filter-preview-name {
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            background: #fff;
+        }
+
+        /* Beauty Controls */
+        .beauty-control {
+            margin: 15px 0;
+        }
+
+        .beauty-control label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .slider {
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            background: #e5e5e5;
+            appearance: none;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #007aff;
+            cursor: pointer;
+        }
+
+        /* Icon styles */
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Photo App - UI/UX Mockups</h1>
+        <p style="font-size: 18px; color: #6e6e73; margin-bottom: 40px;">
+            Comprehensive design system and interactive mockups for the film simulation camera app with social features
+        </p>
+
+        <!-- Design System Section -->
+        <div class="section">
+            <h2>🎨 Design System</h2>
+            
+            <h3>Color Palette</h3>
+            <div class="color-grid">
+                <div class="color-card" style="background: #007aff;">
+                    <h4>Primary</h4>
+                    <p>#007AFF</p>
+                    <p>Main actions, links</p>
+                </div>
+                <div class="color-card" style="background: #1d1d1f;">
+                    <h4>Text Primary</h4>
+                    <p>#1D1D1F</p>
+                    <p>Headings, body text</p>
+                </div>
+                <div class="color-card" style="background: #8e8e93;">
+                    <h4>Text Secondary</h4>
+                    <p>#8E8E93</p>
+                    <p>Secondary info</p>
+                </div>
+                <div class="color-card" style="background: #34c759;">
+                    <h4>Success</h4>
+                    <p>#34C759</p>
+                    <p>Confirmations</p>
+                </div>
+                <div class="color-card" style="background: #ff3b30;">
+                    <h4>Error</h4>
+                    <p>#FF3B30</p>
+                    <p>Errors, destructive</p>
+                </div>
+                <div class="color-card" style="background: #f5f5f7; color: #1d1d1f;">
+                    <h4>Background</h4>
+                    <p>#F5F5F7</p>
+                    <p>App background</p>
+                </div>
+            </div>
+
+            <h3>Typography</h3>
+            <div class="typography-sample">
+                <div style="font-size: 32px; font-weight: 700; margin-bottom: 12px;">
+                    Display / Bold 32px
+                </div>
+                <div style="font-size: 24px; font-weight: 600; margin-bottom: 12px;">
+                    Heading 1 / Semibold 24px
+                </div>
+                <div style="font-size: 20px; font-weight: 600; margin-bottom: 12px;">
+                    Heading 2 / Semibold 20px
+                </div>
+                <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">
+                    Heading 3 / Semibold 16px
+                </div>
+                <div style="font-size: 16px; margin-bottom: 12px;">
+                    Body / Regular 16px - Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                </div>
+                <div style="font-size: 14px; color: #8e8e93;">
+                    Caption / Regular 14px - Secondary information
+                </div>
+            </div>
+
+            <h3>Spacing System</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                <div>
+                    <div style="width: 8px; height: 40px; background: #007aff; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">8px - XS</div>
+                </div>
+                <div>
+                    <div style="width: 12px; height: 40px; background: #007aff; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">12px - S</div>
+                </div>
+                <div>
+                    <div style="width: 16px; height: 40px; background: #007aff; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">16px - M</div>
+                </div>
+                <div>
+                    <div style="width: 20px; height: 40px; background: #007aff; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">20px - L</div>
+                </div>
+                <div>
+                    <div style="width: 24px; height: 40px; background: #007aff; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">24px - XL</div>
+                </div>
+                <div>
+                    <div style="width: 32px; height: 40px; background: #007aff; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">32px - 2XL</div>
+                </div>
+            </div>
+
+            <h3>Border Radius</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                <div>
+                    <div style="width: 60px; height: 60px; background: #007aff; border-radius: 8px; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">8px - Small</div>
+                </div>
+                <div>
+                    <div style="width: 60px; height: 60px; background: #007aff; border-radius: 12px; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">12px - Medium</div>
+                </div>
+                <div>
+                    <div style="width: 60px; height: 60px; background: #007aff; border-radius: 16px; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">16px - Large</div>
+                </div>
+                <div>
+                    <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin-bottom: 8px;"></div>
+                    <div style="font-size: 12px;">50% - Circle</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen Mockups Section -->
+        <div class="section">
+            <h2>📱 Screen Mockups</h2>
+            <p style="color: #6e6e73; margin-bottom: 20px;">Interactive mockups of key screens</p>
+
+            <div class="screen-selector">
+                <button class="screen-btn active" onclick="showScreen('camera')">Camera</button>
+                <button class="screen-btn" onclick="showScreen('feed')">Feed</button>
+                <button class="screen-btn" onclick="showScreen('profile')">Profile</button>
+                <button class="screen-btn" onclick="showScreen('editor')">Editor</button>
+            </div>
+
+            <!-- Camera Screen -->
+            <div id="camera-screen" class="screen-container active">
+                <div class="phone-frame animate-in">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen camera-screen">
+                        <div class="status-bar">
+                            <div class="time">9:41</div>
+                            <div class="status-icons">📶 📡 🔋</div>
+                        </div>
+                        
+                        <div class="camera-viewfinder">
+                            <div>📷 Camera Preview</div>
+                        </div>
+
+                        <div class="camera-actions">
+                            <div class="action-btn">✨</div>
+                            <div class="action-btn">⚙️</div>
+                            <div class="action-btn">🔄</div>
+                        </div>
+
+                        <div class="camera-controls">
+                            <div class="filter-carousel">
+                                <div class="filter-item active">
+                                    <span>Original</span>
+                                </div>
+                                <div class="filter-item" style="background: linear-gradient(135deg, #ff6b6b, #ee5a6f);">
+                                    <span>Vivid</span>
+                                </div>
+                                <div class="filter-item" style="background: linear-gradient(135deg, #d4a574, #9e7c4f);">
+                                    <span>Vintage</span>
+                                </div>
+                                <div class="filter-item" style="background: linear-gradient(135deg, #4a5568, #2d3748);">
+                                    <span>Cinema</span>
+                                </div>
+                                <div class="filter-item" style="background: linear-gradient(135deg, #888, #444);">
+                                    <span>B&W</span>
+                                </div>
+                                <div class="filter-item" style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e);">
+                                    <span>Warm</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; justify-content: center; padding: 10px;">
+                                <div class="capture-button"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Screen -->
+            <div id="feed-screen" class="screen-container">
+                <div class="phone-frame animate-in">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen feed-screen">
+                        <div class="status-bar">
+                            <div class="time">9:41</div>
+                            <div class="status-icons">📶 📡 🔋</div>
+                        </div>
+
+                        <div class="feed-header">
+                            <h2>Feed</h2>
+                            <div>➕</div>
+                        </div>
+
+                        <div class="feed-content">
+                            <div class="photo-card">
+                                <div class="photo-header">
+                                    <div class="avatar"></div>
+                                    <div class="photo-info">
+                                        <div class="name">Sarah Nguyen</div>
+                                        <div class="time">2 hours ago</div>
+                                    </div>
+                                    <div>⋮</div>
+                                </div>
+                                <div class="photo-image">Photo with Vivid Dream filter</div>
+                                <div class="photo-actions">
+                                    <div class="action-item">❤️ 24</div>
+                                    <div class="action-item">💬 5</div>
+                                    <div class="action-item">📤</div>
+                                </div>
+                            </div>
+
+                            <div class="photo-card">
+                                <div class="photo-header">
+                                    <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                                    <div class="photo-info">
+                                        <div class="name">Alex Tran</div>
+                                        <div class="time">5 hours ago</div>
+                                    </div>
+                                    <div>⋮</div>
+                                </div>
+                                <div class="photo-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                    Photo with Cinema Pro filter
+                                </div>
+                                <div class="photo-actions">
+                                    <div class="action-item">❤️ 42</div>
+                                    <div class="action-item">💬 8</div>
+                                    <div class="action-item">📤</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bottom-nav">
+                            <div class="nav-item">
+                                <div class="nav-icon">📷</div>
+                                <div>Camera</div>
+                            </div>
+                            <div class="nav-item active">
+                                <div class="nav-icon">📱</div>
+                                <div>Feed</div>
+                            </div>
+                            <div class="nav-item">
+                                <div class="nav-icon">👤</div>
+                                <div>Profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div id="profile-screen" class="screen-container">
+                <div class="phone-frame animate-in">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen profile-screen">
+                        <div class="status-bar">
+                            <div class="time">9:41</div>
+                            <div class="status-icons">📶 📡 🔋</div>
+                        </div>
+
+                        <div class="profile-header">
+                            <div class="profile-avatar"></div>
+                            <div class="profile-name">Dev Nguyen</div>
+                            <div class="profile-username">@devnguyen</div>
+                        </div>
+
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">142</span>
+                                <span class="stat-label">Photos</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">Friends</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">1.2K</span>
+                                <span class="stat-label">Reactions</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-gallery">
+                            <div class="gallery-item"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                        </div>
+
+                        <div class="bottom-nav">
+                            <div class="nav-item">
+                                <div class="nav-icon">📷</div>
+                                <div>Camera</div>
+                            </div>
+                            <div class="nav-item">
+                                <div class="nav-icon">📱</div>
+                                <div>Feed</div>
+                            </div>
+                            <div class="nav-item active">
+                                <div class="nav-icon">👤</div>
+                                <div>Profile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor Screen -->
+            <div id="editor-screen" class="screen-container">
+                <div class="phone-frame animate-in">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <div class="status-bar">
+                            <div class="time">9:41</div>
+                            <div class="status-icons">📶 📡 🔋</div>
+                        </div>
+
+                        <div style="height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid #e5e5e5;">
+                            <div style="color: #007aff; font-size: 16px;">Cancel</div>
+                            <div style="font-weight: 600;">Edit Photo</div>
+                            <div style="color: #007aff; font-size: 16px; font-weight: 600;">Done</div>
+                        </div>
+
+                        <div style="flex: 1; background: #000; display: flex; align-items: center; justify-content: center; color: #fff;">
+                            Photo Preview with Filters
+                        </div>
+
+                        <div style="background: #fff; padding: 20px;">
+                            <h3 style="margin-bottom: 15px; font-size: 16px;">Beauty Effects</h3>
+                            
+                            <div class="beauty-control">
+                                <label>
+                                    <span>Smoothing</span>
+                                    <span>50</span>
+                                </label>
+                                <input type="range" class="slider" value="50" min="0" max="100">
+                            </div>
+
+                            <div class="beauty-control">
+                                <label>
+                                    <span>Brightening</span>
+                                    <span>30</span>
+                                </label>
+                                <input type="range" class="slider" value="30" min="0" max="100">
+                            </div>
+
+                            <div class="beauty-control">
+                                <label>
+                                    <span>Slimming</span>
+                                    <span>20</span>
+                                </label>
+                                <input type="range" class="slider" value="20" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Presets -->
+        <div class="section">
+            <h2>🎨 Filter Presets</h2>
+            <p style="color: #6e6e73; margin-bottom: 20px;">20 film-inspired filters (tránh bản quyền)</p>
+
+            <div class="filter-preview-grid">
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);">
+                        Original
+                    </div>
+                    <div class="filter-preview-name">Original</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                        High Saturation
+                    </div>
+                    <div class="filter-preview-name">Vivid Dream</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #ff9068 0%, #fd868c 100%);">
+                        Warm Tones
+                    </div>
+                    <div class="filter-preview-name">Vivid Sunset</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #d4a574 0%, #9e7c4f 100%);">
+                        Desaturated
+                    </div>
+                    <div class="filter-preview-name">Vintage Matte</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #b8a892 0%, #8b7355 100%);">
+                        Faded
+                    </div>
+                    <div class="filter-preview-name">Classic Film</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);">
+                        Neutral
+                    </div>
+                    <div class="filter-preview-name">Cinema Pro</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #5a6c7d 0%, #3d4d5f 100%);">
+                        Cool Tones
+                    </div>
+                    <div class="filter-preview-name">Cinema Blue</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #888 0%, #444 100%);">
+                        Monochrome
+                    </div>
+                    <div class="filter-preview-name">B&W Classic</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #999 0%, #555 100%);">
+                        High Contrast
+                    </div>
+                    <div class="filter-preview-name">B&W Bold</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);">
+                        Warm
+                    </div>
+                    <div class="filter-preview-name">Golden Hour</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);">
+                        Cool
+                    </div>
+                    <div class="filter-preview-name">Arctic Blue</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%);">
+                        Pastel
+                    </div>
+                    <div class="filter-preview-name">Soft Pink</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);">
+                        Vibrant
+                    </div>
+                    <div class="filter-preview-name">Fresh Mint</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);">
+                        Purple Haze
+                    </div>
+                    <div class="filter-preview-name">Purple Dream</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);">
+                        Pink Glow
+                    </div>
+                    <div class="filter-preview-name">Neon Pink</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #dfe6e9 0%, #b2bec3 100%);">
+                        Muted
+                    </div>
+                    <div class="filter-preview-name">Fog</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #f19066 0%, #f5af19 100%);">
+                        Sunset
+                    </div>
+                    <div class="filter-preview-name">Sunset Glow</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                        Dramatic
+                    </div>
+                    <div class="filter-preview-name">Dark Moody</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        Soft
+                    </div>
+                    <div class="filter-preview-name">Soft Focus ⭐</div>
+                </div>
+                <div class="filter-preview">
+                    <div class="filter-preview-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        Premium
+                    </div>
+                    <div class="filter-preview-name">Pro Grade ⭐</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: #8e8e93; font-size: 14px;">⭐ = Premium filters</p>
+        </div>
+
+        <!-- Widget Design -->
+        <div class="section">
+            <h2>📲 Home Screen Widget</h2>
+            <p style="color: #6e6e73; margin-bottom: 20px;">Locket-style widget cho iOS & Android</p>
+
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div>
+                    <h3 style="text-align: center; margin-bottom: 15px;">Small Widget</h3>
+                    <div class="widget-demo">
+                        <div class="widget-image"></div>
+                        <div class="widget-text">Sarah sent a photo</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="text-align: center; margin-bottom: 15px;">Empty State</h3>
+                    <div class="widget-demo">
+                        <div class="widget-image" style="background: #f5f5f7; display: flex; align-items: center; justify-content: center; color: #8e8e93;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 40px;">📷</div>
+                                <div style="font-size: 11px; margin-top: 8px;">No new photos</div>
+                            </div>
+                        </div>
+                        <div class="widget-text" style="color: #8e8e93;">Share a moment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UI Components -->
+        <div class="section">
+            <h2>🧩 UI Components</h2>
+            
+            <div class="components-grid">
+                <!-- Buttons -->
+                <div class="component-demo">
+                    <h4>Buttons</h4>
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="component-demo">
+                    <h4>Input Fields</h4>
+                    <input type="text" class="input-field" placeholder="Username">
+                    <input type="email" class="input-field" placeholder="Email">
+                    <input type="password" class="input-field" placeholder="Password">
+                </div>
+
+                <!-- Modal -->
+                <div class="component-demo">
+                    <h4>Modal</h4>
+                    <div class="modal-demo">
+                        <h4>Share Photo</h4>
+                        <p>Select friends to share with</p>
+                        <button class="btn btn-primary" style="width: 100%;">Share</button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="component-demo">
+                    <h4>Loading States</h4>
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="width: 40px; height: 40px; border: 4px solid #e5e5e5; border-top-color: #007aff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                        <p style="margin-top: 12px; color: #8e8e93;">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Flows -->
+        <div class="section">
+            <h2>🔄 Key User Flows</h2>
+            
+            <h3>1. Photo Capture & Share Flow</h3>
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                <div style="display: flex; gap: 20px; align-items: center; overflow-x: auto;">
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">1</div>
+                        <div style="font-size: 14px; font-weight: 600;">Open Camera</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">2</div>
+                        <div style="font-size: 14px; font-weight: 600;">Select Filter</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">3</div>
+                        <div style="font-size: 14px; font-weight: 600;">Apply Beauty</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">4</div>
+                        <div style="font-size: 14px; font-weight: 600;">Capture</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #34c759; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">5</div>
+                        <div style="font-size: 14px; font-weight: 600;">Share to Friends</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Widget Interaction Flow</h3>
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                <div style="display: flex; gap: 20px; align-items: center; overflow-x: auto;">
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">1</div>
+                        <div style="font-size: 14px; font-weight: 600;">Friend Shares Photo</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">2</div>
+                        <div style="font-size: 14px; font-weight: 600;">Push Notification</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #007aff; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">3</div>
+                        <div style="font-size: 14px; font-weight: 600;">Widget Updates</div>
+                    </div>
+                    <div style="font-size: 24px;">→</div>
+                    <div style="min-width: 150px; text-align: center;">
+                        <div style="width: 60px; height: 60px; background: #34c759; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;">4</div>
+                        <div style="font-size: 14px; font-weight: 600;">Tap to View in App</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Design -->
+        <div class="section">
+            <h2>📐 Design Principles</h2>
+            
+            <h3>Visual Hierarchy</h3>
+            <ul style="line-height: 2; color: #6e6e73;">
+                <li><strong>Primary actions:</strong> Bold, high contrast (capture button, share button)</li>
+                <li><strong>Secondary actions:</strong> Subtle, lower contrast (settings, filters)</li>
+                <li><strong>Content first:</strong> Photos take center stage, minimal UI chrome</li>
+            </ul>
+
+            <h3>Interaction Patterns</h3>
+            <ul style="line-height: 2; color: #6e6e73;">
+                <li><strong>Swipe:</strong> Navigate between filters, photos</li>
+                <li><strong>Tap:</strong> Select, activate features</li>
+                <li><strong>Long press:</strong> Preview filters before applying</li>
+                <li><strong>Pinch:</strong> Zoom in camera/editor</li>
+            </ul>
+
+            <h3>Performance Considerations</h3>
+            <ul style="line-height: 2; color: #6e6e73;">
+                <li>Real-time filter preview at 30fps minimum</li>
+                <li>Smooth 60fps scrolling in feed</li>
+                <li>Optimized image loading with progressive enhancement</li>
+                <li>Efficient battery usage during camera operation</li>
+            </ul>
+        </div>
+
+        <!-- Notes -->
+        <div class="section">
+            <h2>📝 Implementation Notes</h2>
+            
+            <h3>For Developers</h3>
+            <div style="background: #fff3cd; padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #ffc107;">
+                <ul style="line-height: 2;">
+                    <li>Use Flutter's <code>CustomPaint</code> for filter previews</li>
+                    <li>Implement <code>ImageFilterChain</code> for combining multiple effects</li>
+                    <li>Cache filter thumbnails to improve performance</li>
+                    <li>Use <code>WidgetKit</code> (iOS) and <code>AppWidgetProvider</code> (Android) for widgets</li>
+                    <li>Implement proper state management (Riverpod or Bloc)</li>
+                </ul>
+            </div>
+
+            <h3>Accessibility</h3>
+            <div style="background: #d1ecf1; padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #17a2b8;">
+                <ul style="line-height: 2;">
+                    <li>All interactive elements minimum 44x44pt touch target</li>
+                    <li>VoiceOver/TalkBack support for all screens</li>
+                    <li>Dynamic Type support for text scaling</li>
+                    <li>High contrast mode support</li>
+                    <li>Haptic feedback for key interactions</li>
+                </ul>
+            </div>
+
+            <h3>Legal Compliance</h3>
+            <div style="background: #f8d7da; padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #dc3545;">
+                <ul style="line-height: 2;">
+                    <li>⚠️ <strong>KHÔNG</strong> sử dụng tên thương hiệu Fujifilm, Sony trong filter names</li>
+                    <li>✅ Sử dụng tên mô tả chung: "Vivid", "Cinema", "Vintage"</li>
+                    <li>✅ Tạo LUT files hoàn toàn từ đầu</li>
+                    <li>✅ Include Privacy Policy và Terms of Service</li>
+                    <li>✅ Xin permission rõ ràng cho camera, photos, notifications</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script>
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen-container').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Remove active from all buttons
+            document.querySelectorAll('.screen-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenName + '-screen').classList.add('active');
+            
+            // Add active to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .phone-frame').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
